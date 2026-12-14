@@ -31,7 +31,6 @@ const Experience = () => {
         description: 'Built and maintained core full-stack features across web and mobile platforms for UpAhead, an edtech platform used by 25K+ students worldwide.',
         link: 'https://www.upahead.online/',
         tools: ['React', 'Tailwind CSS', 'Firebase', 'Amplitude'],
-        current: false
     },
     {
         image: ultralogo,
@@ -39,9 +38,7 @@ const Experience = () => {
         position: 'Software Engineering Intern',
         dateRange: 'Summer 2025',
         description: 'Helped fully design + develop features/pages like the landing page, career simulation and redesign critical features like the college simulation platform, roadmap, etc.',
-        link: 'https://www.useultra.ai/',
         tools: ['React', 'Tailwind CSS', 'TypeScript', 'MySQL', 'Pinecone (Vector Database)'],
-        current: false
     },
     {
         image: 'https://thryvedesign.com/assets/thryvelogo1-UwUeg4tf.png',
@@ -51,7 +48,6 @@ const Experience = () => {
         description: "ThryveDesign is my web-development agency where I've worked with over 25+ businesses and generated over $20k in revenue. I handle full project life cycles from Figma wireframes to website development & deployment.",
         link: 'https://thryvedesign.com/',
         tools: ['HTML', 'React', 'Tailwind CSS', 'Figma', 'Wordpress', 'Project-Specific Tech'],
-        current: false
     },
     {
       image: h4ilogo,
@@ -61,7 +57,6 @@ const Experience = () => {
       description: 'Working alongside team of developers and designers to create web and mobile apps for global nonprofits. Currently helping build a case management system for a nonprofit focused on helping domestic abuse survivors.',
       link: 'https://uiuc.hack4impact.org/',
       tools: ['React', 'Tailwind CSS', 'TypeScript', 'Python', 'Supabase', 'MongoDB', 'PostgreSQL', 'Figma'],
-      current: false
     },
   ]
 
@@ -129,7 +124,7 @@ const Experience = () => {
                 className={`
                     w-full p-8 rounded-md bg-gradient-to-b from-slate-200/40 to-slate-100 to-70% flex flex-col text-slate-600 text-base relative gap-y-4
                     ${experience.skyline?.card ?? ''}
-                    ${experience.skyline && experiences[index + 1]?.link ? 'mb-4' : ''}
+                    ${experience.dateRange ? 'max-sm:pt-12' : ''}
                     `
                 }
                 variants={cardVariants}
@@ -149,38 +144,25 @@ const Experience = () => {
                     </div>
                 )}
 
-                {/* Skyline cards show the date as a chip in the top corner, clear of the artwork */}
-                {experience.skyline && experience.dateRange && (
+                {/* The date is a chip in the card's top corner; on small screens the card gets extra top padding so the chip has its own row above the title */}
+                {experience.dateRange && (
                     <span className='absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-300'>
                         {experience.dateRange}
                     </span>
                 )}
 
-                {experience.link && (!experience.current 
-                    ? 
-                    <a href={experience.link} target='_blank' className='p-3 rounded-full text-slate-100  bg-slate-900 absolute right-4 md:-right-4 -top-4 shadow-md transition transform duration-300 hover:scale-[1.04]'> 
-                        <HiOutlineExternalLink className='rounded-md size-5' />
-                    </a>
-                    :
-                    <a href={experience.link} target='_blank' className='flex text-xs items-center gap-2 px-3 py-2 rounded-md text-slate-100  bg-slate-900 absolute right-4 md:-right-4 -top-4 shadow-md transition transform duration-300 hover:scale-[1.04]'> 
-                        Currently Working <HiOutlineExternalLink className='rounded-md size-4' />
-                    </a>
-                )}
-
                 <div className='relative'>
                     <h2 className='text-slate-900 text-lg'>
-                        {experience.company}
+                        {experience.link ? (
+                            <a href={experience.link} target='_blank' rel='noreferrer' className='group underline-offset-4 hover:underline'>
+                                {experience.company}
+                                <HiOutlineExternalLink className='inline-block size-4 ml-1.5 -mt-0.5 text-slate-400 transition-colors duration-150 group-hover:text-slate-900' />
+                            </a>
+                        ) : experience.company}
                     </h2>
-                    <div className='flex md:flex-row flex-col justify-between w-full'>
-                        <h3>
-                            {experience.position}
-                        </h3>
-                        {experience.dateRange && !experience.skyline && (
-                        <h3 className='max-md:font-normal'>
-                            {experience.dateRange}
-                        </h3>
-                        )}
-                    </div>
+                    <h3>
+                        {experience.position}
+                    </h3>
                 </div>
 
                 <p className={`font-normal relative ${experience.skyline ? 'sm:max-w-[56%] sm:text-balance' : ''}`}>
