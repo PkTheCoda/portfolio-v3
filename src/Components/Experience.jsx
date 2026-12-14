@@ -14,14 +14,14 @@ const Experience = () => {
         company: 'Datadog',
         position: 'Software Engineer Intern',
         description: 'Incoming Summer 2027',
-        skyline: { src: nycSkyline, alt: 'Lower Manhattan skyline, New York City', width: 768, height: 444, fade: [0, 13], card: 'max-md:pb-36' },
+        skyline: { src: nycSkyline, alt: 'Lower Manhattan skyline, New York City', width: 768, height: 444, fade: [0, 13], card: 'max-sm:pb-36' },
     },
     {
         company: 'IBM',
         position: 'Information Architecture Intern',
         dateRange: 'Summer 2026',
         description: "Built internal tools for ibm.com and worked on AI-powered product search.",
-        skyline: { src: austinSkyline, alt: 'Downtown Austin, Texas skyline', width: 768, height: 444, fade: [0, 13], card: 'max-md:pb-36 md:min-h-52' },
+        skyline: { src: austinSkyline, alt: 'Downtown Austin, Texas skyline', width: 768, height: 444, fade: [0, 13], card: 'max-sm:pb-36' },
     },
     {
         image: ultralogo,
@@ -143,7 +143,7 @@ const Experience = () => {
                             decoding='async'
                             width={experience.skyline.width}
                             height={experience.skyline.height}
-                            className='absolute bottom-0 right-0 max-w-none h-auto w-52 md:w-64'
+                            className='absolute bottom-0 right-0 max-w-none h-auto w-52 sm:w-64'
                             style={skylineMask(experience.skyline.fade)}
                         />
                     </div>
@@ -164,19 +164,20 @@ const Experience = () => {
                     <h2 className='text-slate-900 text-lg'>
                         {experience.company}
                     </h2>
-                    <div className='flex md:flex-row flex-col justify-between w-full'>
+                    {/* Skyline cards keep the date under the role so it never floats over the artwork */}
+                    <div className={`flex flex-col justify-between w-full ${experience.skyline ? '' : 'md:flex-row'}`}>
                         <h3>
                             {experience.position}
                         </h3>
                         {experience.dateRange && (
-                        <h3 className='max-md:font-normal'>
+                        <h3 className={experience.skyline ? 'font-normal' : 'max-md:font-normal'}>
                             {experience.dateRange}
                         </h3>
                         )}
                     </div>
                 </div>
 
-                <p className={`font-normal relative ${experience.skyline ? 'md:max-w-[56%] md:text-balance' : ''}`}>
+                <p className={`font-normal relative ${experience.skyline ? 'sm:max-w-[56%] sm:text-balance' : ''}`}>
                     {experience.description}
                 </p>
 
