@@ -149,6 +149,13 @@ const Experience = () => {
                     </div>
                 )}
 
+                {/* Skyline cards show the date as a chip in the top corner, clear of the artwork */}
+                {experience.skyline && experience.dateRange && (
+                    <span className='absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-300'>
+                        {experience.dateRange}
+                    </span>
+                )}
+
                 {experience.link && (!experience.current 
                     ? 
                     <a href={experience.link} target='_blank' className='p-3 rounded-full text-slate-100  bg-slate-900 absolute right-4 md:-right-4 -top-4 shadow-md transition transform duration-300 hover:scale-[1.04]'> 
@@ -164,13 +171,12 @@ const Experience = () => {
                     <h2 className='text-slate-900 text-lg'>
                         {experience.company}
                     </h2>
-                    {/* Skyline cards keep the date under the role so it never floats over the artwork */}
-                    <div className={`flex flex-col justify-between w-full ${experience.skyline ? '' : 'md:flex-row'}`}>
+                    <div className='flex md:flex-row flex-col justify-between w-full'>
                         <h3>
                             {experience.position}
                         </h3>
-                        {experience.dateRange && (
-                        <h3 className={experience.skyline ? 'font-normal' : 'max-md:font-normal'}>
+                        {experience.dateRange && !experience.skyline && (
+                        <h3 className='max-md:font-normal'>
                             {experience.dateRange}
                         </h3>
                         )}
