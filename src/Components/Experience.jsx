@@ -2,10 +2,27 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import h4ilogo from '../assets/h4ilogo.webp'
 import ultralogo from '../assets/ultralogo.svg'
+// Skyline cutouts are made from CC0 photos on Wikimedia Commons (no attribution required):
+// Austin: "Buildings in Austin, Texas - DSC09134.jpg", NYC: "Manhattan skyline from Ellis Island (24298999516).jpg"
+import austinSkyline from '../assets/skyline-austin.webp'
+import nycSkyline from '../assets/skyline-nyc.webp'
 import { HiOutlineExternalLink } from "react-icons/hi";
 
 const Experience = () => {
   const experiences = [
+    {
+        company: 'Datadog',
+        position: 'Software Engineer Intern',
+        description: 'Incoming Summer 2027',
+        skyline: { src: nycSkyline, alt: 'Lower Manhattan skyline, New York City', width: 768, height: 444, fade: [0, 13], card: 'max-md:pb-36' },
+    },
+    {
+        company: 'IBM',
+        position: 'Information Architecture Intern',
+        dateRange: 'Summer 2026',
+        description: "Built internal tools for ibm.com and worked on AI-powered product search.",
+        skyline: { src: austinSkyline, alt: 'Downtown Austin, Texas skyline', width: 768, height: 444, fade: [0, 13], card: 'max-md:pb-36 md:min-h-52' },
+    },
     {
         image: ultralogo,
         company: 'UpAhead',
@@ -47,6 +64,13 @@ const Experience = () => {
       current: false
     },
   ]
+
+  // Fades the skyline's left edge out toward the text column so it never sits hard against the copy
+  const skylineMask = ([from, to]) => {
+    const at = (t) => `${from + (to - from) * t}%`;
+    const gradient = `linear-gradient(to right, transparent ${at(0)}, rgba(0,0,0,.1) ${at(0.35)}, rgba(0,0,0,.5) ${at(0.7)}, #000 ${at(1)})`;
+    return { maskImage: gradient, WebkitMaskImage: gradient };
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -99,44 +123,33 @@ const Experience = () => {
           className='flex flex-col gap-y-4'
           variants={containerVariants}
         >
-            <motion.div 
-                className={`
-                    w-full p-8 mb-4 rounded-md bg-gradient-to-tr from-slate-200/40 to-[#e06d43] from-[75%] flex flex-col text-slate-600 text-base relative gap-y-4
-                    `
-                }
-                variants={cardVariants}
-            >
-                <div>
-                    <h2 className='text-slate-900 text-lg'>
-                        IBM
-                    </h2>
-                    <div className='flex md:flex-row flex-col justify-between w-full'>
-                        <h3>
-                            Software Engineering – Info. Architecture Intern
-                        </h3>
-                        <h3 className='max-md:font-normal'>
-                            Summer 2026
-                        </h3>
-                    </div>
-                </div>
-
-                <p className='font-normal'>
-                    Worked on IBM's web ecosystem: shipping watsonx AI agents, semantic product search, and a 10x-less latent AI tagging tool.
-                </p>
-
-                
-
-            </motion.div>
             {experiences.map((experience, index) => (
             <motion.div 
                 key={index} 
                 className={`
                     w-full p-8 rounded-md bg-gradient-to-b from-slate-200/40 to-slate-100 to-70% flex flex-col text-slate-600 text-base relative gap-y-4
+                    ${experience.skyline?.card ?? ''}
+                    ${experience.skyline && experiences[index + 1]?.link ? 'mb-4' : ''}
                     `
                 }
                 variants={cardVariants}
             >
-                {!experience.current 
+                {experience.skyline && (
+                    <div className='absolute inset-0 overflow-hidden rounded-md pointer-events-none'>
+                        <img
+                            src={experience.skyline.src}
+                            alt={experience.skyline.alt}
+                            loading='lazy'
+                            decoding='async'
+                            width={experience.skyline.width}
+                            height={experience.skyline.height}
+                            className='absolute bottom-0 right-0 max-w-none h-auto w-52 md:w-64'
+                            style={skylineMask(experience.skyline.fade)}
+                        />
+                    </div>
+                )}
+
+                {experience.link && (!experience.current 
                     ? 
                     <a href={experience.link} target='_blank' className='p-3 rounded-full text-slate-100  bg-slate-900 absolute right-4 md:-right-4 -top-4 shadow-md transition transform duration-300 hover:scale-[1.04]'> 
                         <HiOutlineExternalLink className='rounded-md size-5' />
@@ -145,9 +158,9 @@ const Experience = () => {
                     <a href={experience.link} target='_blank' className='flex text-xs items-center gap-2 px-3 py-2 rounded-md text-slate-100  bg-slate-900 absolute right-4 md:-right-4 -top-4 shadow-md transition transform duration-300 hover:scale-[1.04]'> 
                         Currently Working <HiOutlineExternalLink className='rounded-md size-4' />
                     </a>
-                }
+                )}
 
-                <div>
+                <div className='relative'>
                     <h2 className='text-slate-900 text-lg'>
                         {experience.company}
                     </h2>
@@ -155,16 +168,19 @@ const Experience = () => {
                         <h3>
                             {experience.position}
                         </h3>
+                        {experience.dateRange && (
                         <h3 className='max-md:font-normal'>
                             {experience.dateRange}
                         </h3>
+                        )}
                     </div>
                 </div>
 
-                <p className='font-normal'>
+                <p className={`font-normal relative ${experience.skyline ? 'md:max-w-[56%] md:text-balance' : ''}`}>
                     {experience.description}
                 </p>
 
+            {experience.tools && (
             <div className="flex flex-wrap gap-2">
                 {experience.tools.map((tool, i) => (
                 <span
@@ -175,6 +191,7 @@ const Experience = () => {
                 </span>
                 ))}
             </div>
+            )}
 
                 
 
