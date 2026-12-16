@@ -5,22 +5,30 @@ import ultralogo from '../assets/ultralogo.svg'
 // Skyline cutouts are made from CC0 / public-domain photos on Wikimedia Commons (no attribution required):
 // Austin: "Buildings in Austin, Texas - DSC09134.jpg", NYC: "Manhattan skyline from Ellis Island (24298999516).jpg",
 // Richmond: "Richmond, Virginia from Jefferson Park.jpg", UIUC (Illini Union): "IllinoisQuad.jpg"
+// The NYC and Austin cutouts are toned in the company's brand colour at the top, blending to slate at street level.
 import austinSkyline from '../assets/skyline-austin.webp'
 import nycSkyline from '../assets/skyline-nyc.webp'
 import richmondSkyline from '../assets/skyline-richmond.webp'
 import uiucSkyline from '../assets/skyline-uiuc.webp'
 import { HiOutlineExternalLink } from "react-icons/hi";
+import { SiIbm } from "react-icons/si";
+// Artwork from Datadog's press kit (datadoghq.com/about/resources), with the dog mark scaled down to match the wordmark's height
+import datadogLogo from '../assets/datadog-logo.svg'
 
 const Experience = () => {
   const experiences = [
     {
         company: 'Datadog',
+        // A `logo` stands in for the title text: both companies' logos already spell out the name
+        logo: { src: datadogLogo, className: 'h-[19px] w-auto' },
         position: 'Software Engineer Intern',
         description: 'Incoming Summer 2027',
         skyline: { src: nycSkyline, alt: 'Lower Manhattan skyline, New York City', width: 768, height: 444, fade: [0, 13] },
     },
     {
         company: 'IBM',
+        // viewBox trims the icon's empty rows so the 8-bar logo fills its box
+        logo: { icon: SiIbm, color: '#0F62FE', viewBox: '0 7.5 24 9', className: 'w-12 h-[18px]' },
         position: 'Information Architecture Intern',
         dateRange: 'Summer 2026',
         description: "Built internal tools for ibm.com and worked on AI-powered product search.",
@@ -158,8 +166,21 @@ const Experience = () => {
                 )}
 
                 <div className='relative'>
-                    <h2 className='text-slate-900 text-lg'>
-                        {experience.link ? (
+                    <h2 className='text-slate-900 text-lg flex items-center gap-x-2 min-h-7'>
+                        {experience.logo?.src && (
+                            <img src={experience.logo.src} alt='' aria-hidden='true' className={experience.logo.className} />
+                        )}
+                        {experience.logo?.icon && (
+                            <experience.logo.icon
+                                aria-hidden='true'
+                                viewBox={experience.logo.viewBox}
+                                className={experience.logo.className}
+                                style={{ color: experience.logo.color }}
+                            />
+                        )}
+                        {experience.logo ? (
+                            <span className='sr-only'>{experience.company}</span>
+                        ) : experience.link ? (
                             <a href={experience.link} target='_blank' rel='noreferrer' className='group underline-offset-4 hover:underline'>
                                 {experience.company}
                                 <HiOutlineExternalLink className='inline-block size-4 ml-1.5 -mt-0.5 text-slate-400 transition-colors duration-150 group-hover:text-slate-900' />
