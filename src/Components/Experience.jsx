@@ -2,10 +2,13 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import h4ilogo from '../assets/h4ilogo.webp'
 import ultralogo from '../assets/ultralogo.svg'
-// Skyline cutouts are made from CC0 photos on Wikimedia Commons (no attribution required):
-// Austin: "Buildings in Austin, Texas - DSC09134.jpg", NYC: "Manhattan skyline from Ellis Island (24298999516).jpg"
+// Skyline cutouts are made from CC0 / public-domain photos on Wikimedia Commons (no attribution required):
+// Austin: "Buildings in Austin, Texas - DSC09134.jpg", NYC: "Manhattan skyline from Ellis Island (24298999516).jpg",
+// Richmond: "Richmond, Virginia from Jefferson Park.jpg", UIUC (Illini Union): "IllinoisQuad.jpg"
 import austinSkyline from '../assets/skyline-austin.webp'
 import nycSkyline from '../assets/skyline-nyc.webp'
+import richmondSkyline from '../assets/skyline-richmond.webp'
+import uiucSkyline from '../assets/skyline-uiuc.webp'
 import { HiOutlineExternalLink } from "react-icons/hi";
 
 const Experience = () => {
@@ -14,14 +17,34 @@ const Experience = () => {
         company: 'Datadog',
         position: 'Software Engineer Intern',
         description: 'Incoming Summer 2027',
-        skyline: { src: nycSkyline, alt: 'Lower Manhattan skyline, New York City', width: 768, height: 444, fade: [0, 13], card: 'max-sm:pb-36' },
+        skyline: { src: nycSkyline, alt: 'Lower Manhattan skyline, New York City', width: 768, height: 444, fade: [0, 13] },
     },
     {
         company: 'IBM',
         position: 'Information Architecture Intern',
         dateRange: 'Summer 2026',
         description: "Built internal tools for ibm.com and worked on AI-powered product search.",
-        skyline: { src: austinSkyline, alt: 'Downtown Austin, Texas skyline', width: 768, height: 444, fade: [0, 13], card: 'max-sm:pb-36' },
+        skyline: { src: austinSkyline, alt: 'Downtown Austin, Texas skyline', width: 768, height: 444, fade: [0, 13] },
+    },
+    {
+        image: h4ilogo,
+        company: 'Hack4Impact @ UIUC',
+        position: 'Tech Lead',
+        dateRange: 'Sept. 2025 — Present',
+        description: 'Leading a team of 5 developers to build a kit fulfillment system for a cancer care nonprofit.',
+        link: 'https://uiuc.hack4impact.org/',
+        tools: ['React', 'Tailwind CSS', 'TypeScript', 'Python', 'Supabase', 'MongoDB', 'PostgreSQL', 'Figma'],
+        skyline: { src: uiucSkyline, alt: 'Illini Union on the Main Quad, University of Illinois', width: 768, height: 444, fade: [0, 13] },
+    },
+    {
+        image: 'https://thryvedesign.com/assets/thryvelogo1-UwUeg4tf.png',
+        company: 'ThryveDesign',
+        position: 'Founder + Developer/Designer',
+        dateRange: 'Sept. 2024 — May 2026',
+        description: "Ran a web agency that shipped 25+ client sites and made $20k+ in revenue.",
+        link: 'https://thryvedesign.com/',
+        tools: ['HTML', 'React', 'Tailwind CSS', 'Figma', 'Wordpress', 'Project-Specific Tech'],
+        skyline: { src: richmondSkyline, alt: 'Downtown Richmond, Virginia skyline', width: 768, height: 444, fade: [0, 13] },
     },
     {
         image: ultralogo,
@@ -35,28 +58,11 @@ const Experience = () => {
     {
         image: ultralogo,
         company: 'Ultra (YC W24)',
+        archived: true, // kept for reference, not rendered
         position: 'Software Engineering Intern',
         dateRange: 'Summer 2025',
         description: 'Helped fully design + develop features/pages like the landing page, career simulation and redesign critical features like the college simulation platform, roadmap, etc.',
         tools: ['React', 'Tailwind CSS', 'TypeScript', 'MySQL', 'Pinecone (Vector Database)'],
-    },
-    {
-        image: 'https://thryvedesign.com/assets/thryvelogo1-UwUeg4tf.png',
-        company: 'ThryveDesign',
-        position: 'Founder + Developer/Designer',
-        dateRange: 'Sept. 2024 — Present',
-        description: "ThryveDesign is my web-development agency where I've worked with over 25+ businesses and generated over $20k in revenue. I handle full project life cycles from Figma wireframes to website development & deployment.",
-        link: 'https://thryvedesign.com/',
-        tools: ['HTML', 'React', 'Tailwind CSS', 'Figma', 'Wordpress', 'Project-Specific Tech'],
-    },
-    {
-      image: h4ilogo,
-      company: 'Hack4Impact @ UIUC',
-      position: 'Software Developer',
-      dateRange: 'Sept. 2025 — Present',
-      description: 'Working alongside team of developers and designers to create web and mobile apps for global nonprofits. Currently helping build a case management system for a nonprofit focused on helping domestic abuse survivors.',
-      link: 'https://uiuc.hack4impact.org/',
-      tools: ['React', 'Tailwind CSS', 'TypeScript', 'Python', 'Supabase', 'MongoDB', 'PostgreSQL', 'Figma'],
     },
   ]
 
@@ -118,12 +124,12 @@ const Experience = () => {
           className='flex flex-col gap-y-4'
           variants={containerVariants}
         >
-            {experiences.map((experience, index) => (
+            {experiences.filter((experience) => !experience.archived).map((experience, index) => (
             <motion.div 
                 key={index} 
                 className={`
                     w-full p-8 rounded-md bg-gradient-to-b from-slate-200/40 to-slate-100 to-70% flex flex-col text-slate-600 text-base relative gap-y-4
-                    ${experience.skyline?.card ?? ''}
+                    ${experience.skyline ? 'max-sm:pb-36' : ''}
                     ${experience.dateRange ? 'max-sm:pt-12' : ''}
                     `
                 }
@@ -169,8 +175,8 @@ const Experience = () => {
                     {experience.description}
                 </p>
 
-            {experience.tools && (
-            <div className="flex flex-wrap gap-2">
+            {/* {experience.tools && (
+            <div className="relative flex flex-wrap gap-2">
                 {experience.tools.map((tool, i) => (
                 <span
                     key={i}
@@ -180,7 +186,7 @@ const Experience = () => {
                 </span>
                 ))}
             </div>
-            )}
+            )} */}
 
                 
 
